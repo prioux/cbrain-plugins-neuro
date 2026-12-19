@@ -5,16 +5,34 @@
   "description":         "This tool runs the CIVET Processing Pipeline",
   "url":                 "https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET",
   "descriptor-url":      "https://github.com/aces/cbrain-plugins-neuro/blob/master/cbrain_task_descriptors/civet-nhp.json",
-  "command-line":        "mkdir -p minc_in civet_out ; test -f [INPUTFILE] && cp -f -p -r [INPUTFILE] minc_in/[INPUTFILE] ; test -d [INPUTFILE] && mkdir -p minc_in/[INPUTFILE] && cp -f -p -r [INPUTFILE]/* minc_in/[INPUTFILE] ; CIVET_Processing_Pipeline -sourcedir minc_in -targetdir civ_out -spawn [MODEL] [TEMPLATE] [SURFREGMODEL] [SURFATLAS] [INPUT-STX] [MULTISPECTRAL] [SPECTRAL-MASK] [MASK-BLOOD-VESSELS] [PRE-MASKED] [OUT-NIFTI] [N3DIST] [PVE-ADVANCED] [PVE-CLASSIC] [LSQ6] [LSQ12] [INTERP] [HEADHEIGHT] [NO-SURFACES] [COMBINESURF] [THICKNESSMETHODS] [THICKNESSKERNELS] [GAUSSIAN] [RESAMPLESURF] [RESAMPLE-AREAS] [RESAMPLE-VOLUMES] [VBM] [VBM-FWHM] [VBM-SYMMETRY] [VBM-CEREBELLUM]",
+  "command-line":        "mkdir -p minc_in ; test -f [INPUTFILE] && cp -f -p -r [INPUTFILE] minc_in/[INPUTFILE] ; test -d [INPUTFILE] && mkdir -p minc_in/[INPUTFILE] && cp -f -p -r [INPUTFILE]/* minc_in/[INPUTFILE] ; CIVET_Processing_Pipeline -sourcedir minc_in -targetdir civet_out -spawn [MODEL] [TEMPLATE] [SURFREGMODEL] [SURFATLAS] [INPUT-STX] [MULTISPECTRAL] [SPECTRAL-MASK] [MASK-BLOOD-VESSELS] [PRE-MASKED] [OUT-NIFTI] [N3DIST] [PVE-ADVANCED] [PVE-CLASSIC] [LSQ6] [LSQ12] [INTERP] [HEADHEIGHT] [NO-SURFACES] [COMBINESURF] [THICKNESSMETHODS] [THICKNESSKERNELS] [GAUSSIAN] [RESAMPLESURF] [RESAMPLE-AREAS] [RESAMPLE-VOLUMES] [VBM] [VBM-FWHM] [VBM-SYMMETRY] [VBM-CEREBELLUM] [PREFIX] [SUBIDS]",
   "schema-version":      "0.5",
   "inputs":              [
     {
       "id":          "inputfile",
       "name":        "Input volume(s)",
-      "description": "A single file or a folder of files containing the volumes to process. Files must be named according to CIVET's conventions",
+      "description": "A single file, or a folder of files containing the volumes to process. Files must be named according to CIVET's conventions (e.g. 'prefix_subid_t1.mnc')",
       "type":        "File",
       "optional":    false,
       "value-key":   "[INPUTFILE]"
+    },
+    {
+      "id":          "prefix",
+      "name":        "Prefix",
+      "description": "A single string describing the study; will be looked up as the first part of the input filenames",
+      "type":        "String",
+      "optional":    false,
+      "command-line-flag": "-prefix",
+      "value-key":   "[PREFIX]"
+    },
+    {
+      "id":          "subids",
+      "name":        "Subject IDs",
+      "description": "A set of IDs for the subjects to process; will be looked up as the second part of the input filenames",
+      "type":        "String",
+      "list":        true,
+      "optional":    false,
+      "value-key":   "[SUBIDS]"
     },
     {
       "id":                "premasked",

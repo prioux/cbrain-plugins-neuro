@@ -78,7 +78,7 @@ module BoutiquesCivetPostprocessor
     # Check each CIVET outputs for failures
     num_bad_subs = 0
     civouts.each do |entry|
-      failed_files = Dir.glob("#{entry}/log/*.failed")
+      failed_files = Dir.glob("#{entry}/logs/*.failed")
       next if failed_files.empty?
       sub=entry.sub "#{base}/",""
       self.addlog "Error: for subject '#{sub}' we found these failed staged: #{failed_files.join(", ")}"

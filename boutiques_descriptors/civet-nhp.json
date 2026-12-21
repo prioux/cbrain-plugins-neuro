@@ -5,7 +5,7 @@
   "description":         "This tool runs the CIVET Processing Pipeline",
   "url":                 "https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET",
   "descriptor-url":      "https://github.com/aces/cbrain-plugins-neuro/blob/master/cbrain_task_descriptors/civet-nhp.json",
-  "command-line":        "mkdir -p minc_in ; test -f [INPUTFILE] && cp -f [INPUTFILE] minc_in/[INPUTFILE] ; test -d [INPUTFILE] && cp -f -r [INPUTFILE]/* minc_in ; CIVET_Processing_Pipeline -sourcedir minc_in -targetdir civet_out -spawn [MODEL] [TEMPLATE] [SURFREGMODEL] [SURFATLAS] [INPUT-STX] [MULTISPECTRAL] [SPECTRAL-MASK] [MASK-BLOOD-VESSELS] [PRE-MASKED] [OUT-NIFTI] [N3DIST] [PVE-ADVANCED] [PVE-CLASSIC] [LSQ6] [LSQ12] [INTERP] [HEADHEIGHT] [NO-SURFACES] [COMBINESURF] [THICKNESSMETHODS] [THICKNESSKERNELS] [GAUSSIAN] [RESAMPLESURF] [RESAMPLE-AREAS] [RESAMPLE-VOLUMES] [VBM] [VBM-FWHM] [VBM-SYMMETRY] [VBM-CEREBELLUM] -run [PREFIX] [SUBIDS]",
+  "command-line":        "test -f [INPUTFILE] && mkdir -p civet_in && cp -f [INPUTFILE] civet_in/[INPUTFILE] ; test -d [INPUTFILE] && ln -f -s [INPUTFILE] civet_in ; CIVET_Processing_Pipeline -sourcedir civet_in -targetdir civet_out [MODEL] [TEMPLATE] [SURFREGMODEL] [SURFATLAS] [INPUT-STX] [MULTISPECTRAL] [SPECTRAL-MASK] [MASK-BLOOD-VESSELS] [PRE-MASKED] [OUT-NIFTI] [N3DIST] [PVE-ADVANCED] [PVE-CLASSIC] [LSQ6] [LSQ12] [INTERP] [HEADHEIGHT] [NO-SURFACES] [COMBINESURF] [THICKNESSMETHODS] [THICKNESSKERNELS] [GAUSSIAN] [RESAMPLESURF] [RESAMPLE-AREAS] [RESAMPLE-VOLUMES] [VBM] [VBM-FWHM] [VBM-SYMMETRY] [VBM-CEREBELLUM] -spawn -run [PREFIX] [SUBIDS]",
   "schema-version":      "0.5",
   "inputs":              [
     {
@@ -479,6 +479,9 @@
       "Please refer to the documentation to make sure they all make sense together."
     ],
     "cbrain:integrator_modules":   {
+      "BoutiquesCivetPostprocessor": {
+        "folder_name": "civet_out"
+      },
       "BoutiquesOutputFileTypeSetter": {
         "civet_out": "CivetOutput"
       }

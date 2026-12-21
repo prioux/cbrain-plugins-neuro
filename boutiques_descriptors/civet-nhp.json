@@ -32,6 +32,8 @@
       "type":        "String",
       "list":        true,
       "optional":    false,
+      "min-list-entries": 1,
+      "list-separator": " ",
       "value-key":   "[SUBIDS]"
     },
     {
@@ -451,16 +453,31 @@
   },
   "tags":                {
     "domain": [
-      "cbrain",
-      "platform",
-      "neuroimaging",
+      "CIVET",
+      "MRI",
       "anatomical",
-      "internal"
+      "cortical thickness",
+      "imaging",
+      "minc",
+      "neuroimaging",
+      "parcellation",
+      "quality control",
+      "segmentation",
+      "surface",
+      "volumetric analysis",
+      "macaque",
+      "primate",
+      "chimpanzee",
+      "human"
     ]
   },
   "custom":              {
     "cbrain:author":               "Pierre Rioux",
     "cbrain:readonly-input-files": true,
+    "cbrain:input_notes": [
+      "This form does not validate for inconsistent (or incompatible) values for all the parameters.",
+      "Please refer to the documentation to make sure they all make sense together."
+    ],
     "cbrain:integrator_modules":   {
       "BoutiquesOutputFileTypeSetter": {
         "civet_out": "CivetOutput"
